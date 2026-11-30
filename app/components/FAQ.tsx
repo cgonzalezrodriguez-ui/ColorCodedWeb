@@ -7,12 +7,12 @@ const FAQ_ITEMS = [
   {
     question: "Is this for beginners only?",
     answer:
-      "Beginners love it, but it's also great for returning players and visual learners.",
+      "No. It is built for beginners first, and it works just as well if you played years ago and the reading has gone rusty. Parents and teachers use it to color-code lesson pages.",
   },
   {
     question: "Is the app available now?",
     answer:
-      "We're working toward a first release now. Sign up above and we'll email you when it's ready.",
+      "Yes. ColorCoded is on the App Store for iPhone.",
   },
   {
     question: "Do I need to know how to read sheet music?",
@@ -27,7 +27,7 @@ const FAQ_ITEMS = [
   {
     question: "What devices will ColorCoded work on?",
     answer:
-      "Yes! ColorCoded is available now on the App Store for iPhone. iPad support is planned.",
+      "iPhone. iPad support is planned. You can also export a colored page and open it on an iPad or print it.",
   },
   {
     question: "What type of sheet music can I upload?",
@@ -37,7 +37,17 @@ const FAQ_ITEMS = [
   {
     question: "Is ColorCoded free?",
     answer:
-      "You get 10 free scans per day. If you need more, subscription plans and token packs are available. Core features like editing, the color system, and the public library are always free.",
+      "You can color a set number of pages free every day, and token packs add more pages when you need them. Editing, Play, custom colors, and the public library are free.",
+  },
+  {
+    question: "What is Play?",
+    answer:
+      "Play turns a piece you have scanned into falling notes in the same colors, so you can follow it through at the keyboard before reading it from the page.",
+  },
+  {
+    question: "Can I change the colors?",
+    answer:
+      "Yes. Each note name has a default color, and you can pick your own for any of them. There is also a color-blind friendly mode that adds a shape to each note.",
   },
   {
     question: "How accurate is the note detection?",
@@ -55,58 +65,31 @@ export default function FAQ() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="pb-24">
+    <section id="faq" className="py-16 sm:py-20">
       <Container>
-        <h2 className="text-2xl font-semibold">FAQ</h2>
-        <div className="mt-6 divide-y divide-white/10">
-          {FAQ_ITEMS.map((item, index) => {
-            const isOpen = openFaqIndex === index;
-            return (
-              <div key={item.question}>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setOpenFaqIndex(isOpen ? null : index)
-                  }
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left transition-colors duration-200 hover:text-white/90"
-                >
-                  <span className="font-medium text-white">
-                    {item.question}
-                  </span>
-                  <span
-                    className={`shrink-0 transition-transform duration-200 ease-in-out ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                    aria-hidden
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-center text-3xl font-black tracking-tight sm:text-4xl">Questions</h2>
+          <div className="mt-8 space-y-4">
+            {FAQ_ITEMS.map((item, index) => {
+              const isOpen = openFaqIndex === index;
+              return (
+                <div key={item.question} className="stk overflow-hidden" style={{ borderRadius: 18, boxShadow: "0 4px 0 #1b1b1f" }}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
                   >
-                    <svg
-                      className="h-5 w-5 text-white/60"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      aria-hidden
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </span>
-                </button>
-                <div
-                  className={`overflow-hidden transition-all duration-200 ease-in-out ${
-                    isOpen ? "max-h-48 opacity-100" : "max-h-0 opacity-0"
-                  }`}
-                >
-                  <p className="pb-4 text-sm text-white/60">
-                    {item.answer}
-                  </p>
+                    <span className="font-extrabold">{item.question}</span>
+                    <span className={`chip shrink-0 transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`} style={{ background: isOpen ? "#F7D11F" : "#fff" }} aria-hidden>+</span>
+                  </button>
+                  <div className={`overflow-hidden transition-all duration-200 ease-in-out ${isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"}`}>
+                    <p className="px-5 pb-5 text-sm font-semibold leading-relaxed text-[#454757]">{item.answer}</p>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </Container>
     </section>

@@ -37,7 +37,7 @@ const STEPS = [
   },
   {
     num: "3",
-    title: "Play",
+    title: "Read",
     desc: "Your score is ready - color-coded noteheads with pitch labels and fingering suggestions.",
     src: "/sim-step3-final.png",
     alt: "Final color-coded score with fingering",
@@ -55,14 +55,14 @@ const STEPS = [
 
 export default function AppShowcaseEdit() {
   return (
-    <section className="py-16 sm:py-24">
+    <section id="how-it-works" className="py-16 sm:py-24">
       <Container>
         <div className="reveal mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/30">
             How it works
           </p>
           <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            Scan. Edit. Play. Share.
+            Scan. Edit. Read. Share.
           </h2>
           <p className="mt-4 text-base text-white/40">
             Four steps from paper to color-coded music.
