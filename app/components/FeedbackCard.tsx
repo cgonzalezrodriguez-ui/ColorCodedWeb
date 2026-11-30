@@ -1,11 +1,12 @@
 export default function FeedbackCard() {
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/5 p-6 text-center sm:p-8">
-      <h2 className="text-2xl font-semibold">Have feedback?</h2>
-      <p className="mt-4 mx-auto max-w-2xl text-white/70">
-        Suggestions, ideas, or things that feel off — we want to hear it.
+    <div className="stk p-6 text-center sm:p-8">
+      <h2 className="text-2xl font-black">Have feedback?</h2>
+      <p className="mx-auto mt-3 max-w-2xl font-semibold text-[#454757]">
+        Please let us know if you have suggestions, ideas, or other feedback.
       </p>
-      <a href="mailto:support@color-coded.app" className="mt-8 inline-block rounded-full border border-white/20 px-8 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:border-white/40 hover:bg-white/[0.05]">Send us a message</a>
+      <a href="mailto:support@color-coded.app" className="stk-btn mt-6 text-sm">Send us a message</a>
+      <p className="mt-3 text-sm font-bold text-[#454757]">support@color-coded.app</p>
     </div>
   );
 }
