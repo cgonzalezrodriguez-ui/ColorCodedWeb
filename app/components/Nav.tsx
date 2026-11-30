@@ -44,7 +44,7 @@ export default function Nav({ onJoinBeta }: { onJoinBeta?: () => void }) {
     setMobileMenuOpen(false);
   }
 
-  const navLinkClass = "text-sm text-white/70 hover:text-white whitespace-nowrap";
+  const navLinkClass = "text-sm font-extrabold text-[#1b1b1f] hover:underline whitespace-nowrap";
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 24);
@@ -55,9 +55,7 @@ export default function Nav({ onJoinBeta }: { onJoinBeta?: () => void }) {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-white/5 py-3 shadow-[0_1px_0_0_rgba(255,255,255,0.05)] backdrop-blur-[10px] md:py-3.5 ${
-        isScrolled ? "bg-black/45" : "bg-black/20"
-      }`}
+      className={`sticky top-0 z-50 border-b-[3px] border-[#1b1b1f] bg-[#f4f6ff] py-3 md:py-3.5 ${isScrolled ? "shadow-[0_4px_0_rgba(27,27,31,0.12)]" : ""}`}
     >
       <Container>
         <div className="flex items-center justify-between">
@@ -65,13 +63,13 @@ export default function Nav({ onJoinBeta }: { onJoinBeta?: () => void }) {
           <div className="flex items-center gap-8">
             <Link href="/" className="-ml-1 flex shrink-0 items-center gap-2 md:-ml-0.5">
               <Image
-                src="/piano-logo.png"
-                alt="ColorCoded"
-                width={96}
-                height={32}
-                className="h-8 w-auto md:h-10"
+                src="/app-icon.png"
+                alt=""
+                width={44}
+                height={44}
+                className="h-9 w-9 rounded-[10px] border-[2.5px] border-[#1b1b1f] md:h-11 md:w-11"
               />
-              <span className="text-3xl font-bold tracking-tight text-white">ColorCoded</span>
+              <span className="text-2xl font-black tracking-tight text-[#1b1b1f] md:text-3xl">ColorCoded</span>
             </Link>
             <nav
               className="hidden items-center gap-8 md:flex"
@@ -102,7 +100,7 @@ export default function Nav({ onJoinBeta }: { onJoinBeta?: () => void }) {
             <Link
               href="https://apps.apple.com/us/app/colorcoded-music/id6759799607" target="_blank" rel="noopener noreferrer"
               onClick={handleJoinBetaClick}
-              className="rounded-lg bg-white px-5 py-2 text-sm font-medium text-black hover:bg-white/90"
+              className="stk-btn sm" style={{ background: "#F7D11F" }}
             >
               Download
             </Link>
@@ -113,7 +111,7 @@ export default function Nav({ onJoinBeta }: { onJoinBeta?: () => void }) {
             type="button"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/10 hover:text-white md:hidden"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-[2.5px] border-[#1b1b1f] bg-white md:hidden"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
           >
             {mobileMenuOpen ? (
@@ -133,7 +131,7 @@ export default function Nav({ onJoinBeta }: { onJoinBeta?: () => void }) {
       <div
         className={`md:hidden ${
           mobileMenuOpen ? "visible opacity-100" : "invisible opacity-0"
-        } absolute left-0 right-0 top-full z-40 border-b border-white/5 bg-black/80 shadow-lg backdrop-blur-[10px] transition-[visibility,opacity] duration-200 ease-out`}
+        } absolute left-0 right-0 top-full z-40 border-b-[3px] border-[#1b1b1f] bg-[#f4f6ff] transition-[visibility,opacity] duration-200 ease-out`}
         aria-hidden={!mobileMenuOpen}
       >
         <nav className="flex flex-col py-4">
@@ -147,8 +145,8 @@ export default function Nav({ onJoinBeta }: { onJoinBeta?: () => void }) {
               }}
               className={
                 cta
-                  ? "mx-4 mt-2 rounded-full bg-white py-3 text-center text-sm font-medium text-black hover:bg-white/90"
-                  : "block px-6 py-3 text-base text-white/80 hover:bg-white/5 hover:text-white"
+                  ? "stk-btn mx-4 mt-2 bg-[#F7D11F] text-sm"
+                  : "block px-6 py-3 text-base font-extrabold text-[#1b1b1f] hover:bg-white"
               }
             >
               {label}
@@ -162,7 +160,7 @@ export default function Nav({ onJoinBeta }: { onJoinBeta?: () => void }) {
         <button
           type="button"
           aria-label="Close menu"
-          className="fixed inset-0 z-30 bg-black/40 md:hidden"
+          className="fixed inset-0 z-30 bg-black/30 md:hidden"
           onClick={closeMobileMenu}
         />
       )}
